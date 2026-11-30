@@ -25,7 +25,7 @@ website:
   repo-url: https://github.com/mcanouil/quarto-animate
   open-graph:
     image: assets/social/og-image.png
-    image-alt: &og-alt "The quarto-animate social card: the extension name over the line \"Bring your documents to life with stunning CSS animations\", beside a dark code window showing document.qmd with two animate shortcode calls, one plain and one with a duration."
+    image-alt: &og-alt "Social card for quarto-animate: the name over the line 'Play any Animate.css effect on a run of text with one shortcode.', with the type shortcode under a thin line."
   twitter-card:
     image: assets/social/og-image.png
     image-alt: *og-alt
