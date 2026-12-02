@@ -7,7 +7,7 @@ Animations are only available for HTML-based documents.
 ## Installation
 
 ```sh
-quarto add mcanouil/quarto-animate@1.8.2
+quarto add mcanouil/quarto-animate@1.9.0
 ```
 
 This will install the extension under the `_extensions` subdirectory.
