@@ -5,3 +5,6 @@ index.html
 /.luarc.json
 /.quarto/
 **/*.quarto_ipynb
+/tests/_site/
+/tests/_extensions/
+/tests/.quarto/
