@@ -1,0 +1,9 @@
+---
+title: "Shortcode in inline context, disabled"
+extensions:
+  animate:
+    enabled: false
+format: html
+---
+
+Before {{< animate bounce "Hello" >}} after.

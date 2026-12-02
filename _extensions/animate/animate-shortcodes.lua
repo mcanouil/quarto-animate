@@ -25,8 +25,9 @@ local check = require(quarto.utils.resolve_path("_vendor/quarto-lua-modules/sche
 --- The validator is injected rather than required by the check module, so the
 --- module stays free of a hard dependency on the validator it is given.
 ---
---- The check runs from the shortcode handler because the extension contributes
---- shortcodes and no filter, so there is no `Meta` function to run it from.
+--- `check.shortcode` runs the check from the shortcode handler because the
+--- extension contributes shortcodes and no filter, so there is no `Meta`
+--- function to run it from.
 ---
 --- A schema that cannot be read is reported by the module as an error and the
 --- check then does nothing, so a render is never stopped by it.
@@ -214,8 +215,6 @@ local function animate(args, kwargs, meta)
     return pandoc.Null()
   end
 
-  checker:options(meta)
-
   -- Reset module-level state on document boundary (batch render safety)
   reset_state_if_new_document(meta)
 
@@ -319,7 +318,9 @@ end
 
 --- Module export table.
 --- Defines the shortcodes available to Quarto for processing.
+--- `check.shortcode` checks the document options once and renders nothing when
+--- `extensions.animate.enabled` is false.
 --- @type table<string, function> Table mapping shortcode names to handler functions
 return {
-  ["animate"] = animate
+  ["animate"] = check.shortcode(checker, animate)
 }

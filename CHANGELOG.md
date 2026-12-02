@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Add the `enabled` option to turn the extension off on a page.
+
 ## 1.8.2 (2026-11-17)
 
 - fix: The HTML dependency folder now uses the extension version, so browsers load the new files after an upgrade. (#79)

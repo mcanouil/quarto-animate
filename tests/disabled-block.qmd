@@ -1,0 +1,13 @@
+---
+title: "Shortcode in block context, disabled"
+extensions:
+  animate:
+    enabled: false
+format: html
+---
+
+Before.
+
+{{< animate bounce "Hello" >}}
+
+After.
