@@ -1,0 +1,32 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-animate"
+inputs:
+  - _samples
+  - ../_extensions/animate
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+shots:
+  - name: effects-clip
+    source: _output/effects.html
+    kind: video
+    viewport: {width: 960, height: 540}
+    aria-label: "Four effects play one after the other on a release notes page."
+    description: "The page is titled Release notes, with a light background. Four lines of large text arrive one by one, each with its own effect. Faster builds bounces in from the left, Cleaner output flips in on its horizontal axis, Fewer warnings zooms in from small, and Ship it bounces up from below. All four lines stay on the page."
+    steps:
+      - wait: 7000
+  - name: effects-html-light
+    source: _output/effects.html
+    kind: html
+    viewport: {width: 960, height: 540}
+    steps:
+      - wait: 6500
+  - name: effects-html-dark
+    source: _output/effects.html
+    kind: html
+    scheme: dark
+    viewport: {width: 960, height: 540}
+    steps:
+      - wait: 6500

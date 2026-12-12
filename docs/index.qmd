@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -67,6 +68,22 @@ Using it in a Quarto document by hand means remembering the right pair of class 
 
 `animate` reduces that to one shortcode.
 Name the effect, give it the text, and the extension writes the span, validates the timing, and loads the stylesheet.
+
+## See the effects play
+
+The clip below shows four effects on a release notes page, one after the other.
+Each line uses its own effect and arrives a second after the one before it.
+The two pictures show the finished page in the light and dark schemes.
+
+{{< clip assets/gallery/effects-clip.mp4 poster=assets/gallery/effects-html-light.png figcaption="Four effects play one after the other: bounceInLeft, flipInX, zoomIn and bounceInUp." autoplay loop >}}
+
+::: {layout-ncol=2}
+
+![Light scheme](assets/gallery/effects-html-light.png){group="html" fig-alt="A release notes page with a light background and four lines of large text: Faster builds, Cleaner output, Fewer warnings and Ship it." width="960" height="540" loading="lazy"}
+
+![Dark scheme](assets/gallery/effects-html-dark.png){group="html" fig-alt="The same release notes page with a dark background and the same four lines of large text." width="960" height="540" loading="lazy"}
+
+:::
 
 ## Quick start
 
