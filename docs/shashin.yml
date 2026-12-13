@@ -23,10 +23,3 @@ shots:
     viewport: {width: 960, height: 540}
     steps:
       - wait: 6500
-  - name: effects-html-dark
-    source: _output/effects.html
-    kind: html
-    scheme: dark
-    viewport: {width: 960, height: 540}
-    steps:
-      - wait: 6500
