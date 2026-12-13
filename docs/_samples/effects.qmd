@@ -1,0 +1,27 @@
+---
+title: "Release notes"
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    toc: false
+    page-layout: article
+extensions:
+  animate:
+    duration: 1.5s
+    delay: 1s
+---
+
+::: {style="font-size: 2.2rem; line-height: 2; padding-top: 1.5rem;"}
+
+{{< animate bounceInLeft "Faster builds" stagger=1s >}}
+
+{{< animate flipInX "Cleaner output" stagger=1s >}}
+
+{{< animate zoomIn "Fewer warnings" stagger=1s >}}
+
+{{< animate bounceInUp "Ship it" stagger=1s >}}
+
+:::

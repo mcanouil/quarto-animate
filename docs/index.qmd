@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -67,6 +68,13 @@ Using it in a Quarto document by hand means remembering the right pair of class 
 
 `animate` reduces that to one shortcode.
 Name the effect, give it the text, and the extension writes the span, validates the timing, and loads the stylesheet.
+
+## See the effects play
+
+The clip below shows four effects on a release notes page, one after the other.
+Each line uses its own effect and arrives a second after the one before it.
+
+{{< clip assets/gallery/effects-clip.mp4 poster=assets/gallery/effects-html-light.png figcaption="Four effects play one after the other: bounceInLeft, flipInX, zoomIn and bounceInUp." autoplay loop >}}
 
 ## Quick start
 
