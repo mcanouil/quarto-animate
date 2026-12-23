@@ -6,3 +6,4 @@ project:
     - enabled-inline.qmd
     - disabled-block.qmd
     - disabled-inline.qmd
+    - empty-result.qmd
