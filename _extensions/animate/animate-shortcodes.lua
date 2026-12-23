@@ -212,7 +212,7 @@ local function animate(args, kwargs, meta)
 
   -- Only process for HTML-based formats (excluding epub which won't handle animations)
   if not quarto.doc.is_format("html:js") then
-    return pandoc.Null()
+    return {}
   end
 
   -- Reset module-level state on document boundary (batch render safety)
@@ -222,10 +222,10 @@ local function animate(args, kwargs, meta)
   -- already reports a missing one by name, so only the fallback behaviour
   -- (no output) is kept here.
   if str.is_empty(args[1]) then
-    return pandoc.Null()
+    return {}
   end
   if str.is_empty(args[2]) then
-    return pandoc.Null()
+    return {}
   end
 
   -- Check for deprecated top-level configuration (legacy keys only)
@@ -289,7 +289,7 @@ local function animate(args, kwargs, meta)
       'Unknown animation "' .. animation_name ..
       '"; see https://animate.style/ for the supported list.'
     )
-    return pandoc.Null()
+    return {}
   end
 
   -- Build animation attributes

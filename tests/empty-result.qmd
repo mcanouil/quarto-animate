@@ -1,0 +1,22 @@
+---
+title: "Calls that give an empty result"
+format: html
+---
+
+## No argument
+
+{{< animate >}}
+
+before {{< animate >}} after
+
+## One argument
+
+{{< animate bounce >}}
+
+before {{< animate bounce >}} after
+
+## Unknown animation
+
+{{< animate unknown "Hello" >}}
+
+before {{< animate unknown "Hello" >}} after
