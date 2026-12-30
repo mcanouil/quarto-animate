@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.9.1 (2026-12-30)
+
 - fix: A call that writes nothing, such as one in Typst or with an unknown animation, no longer shows `?lua-shortcode` on Quarto 2.
 
 ## 1.9.0 (2026-12-02)
