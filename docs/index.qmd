@@ -74,7 +74,7 @@ Name the effect, give it the text, and the extension writes the span, validates 
 The clip below shows four effects on a release notes page, one after the other.
 Each line uses its own effect and arrives a second after the one before it.
 
-{{< clip assets/gallery/effects-clip.mp4 poster=assets/gallery/effects-html-light.png figcaption="Four effects play one after the other: bounceInLeft, flipInX, zoomIn and bounceInUp." autoplay loop >}}
+{{< clip assets/gallery/effects-clip.mp4 autoplay loop poster=assets/gallery/effects-html-light.png figcaption="Four effects play one after the other: bounceInLeft, flipInX, zoomIn and bounceInUp." >}}
 
 ## Quick start
 
