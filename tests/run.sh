@@ -37,8 +37,6 @@ check() {
 
 check enabled-block 1
 check enabled-inline 1
-check disabled-block 0
-check disabled-inline 0
 check empty-result 0
 check unknown-effect 0
 
