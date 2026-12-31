@@ -111,7 +111,7 @@ Every invalid value is reported with a warning and replaced by the default rathe
 | `duration`, `delay`, `stagger` | A CSS time: digits, an optional decimal part, then `s` or `ms`. | Warns, and the default is used. |
 | `repeat` | A positive integer, or `infinite`. | Warns, and `1` is used. |
 | `direction` | `normal`, `reverse`, `alternate`, `alternate-reverse`. | Warns, and `normal` is used. |
-| `effect` | One of the Animate.css effect names. | Warns, and the shortcode renders nothing, text included. |
+| `effect` | One of the Animate.css effect names. | Warns, and the text is printed without animation. |
 
 : Validation rules and what happens when a value fails them. {.striped .hover tbl-colwidths="[22,48,30]"}
 
@@ -133,7 +133,10 @@ The extension loads `animate.min.css` on any HTML format, and additionally `anim
 
 ## Limitations
 
-- HTML formats carrying JavaScript only. Everywhere else the shortcode and its text are dropped entirely.
+- Only HTML formats with JavaScript show the animation.
+  Everywhere else the text is printed without animation.
+  EPUB, PDF, Word, Typst and Markdown outputs such as `gfm` are examples.
+  This is also true for an effect whose name contains `Out`, so the text stays visible there.
 - Plain text only, as described under [Shortcode](#shortcode).
 - `delay` and `repeat` are limited to the values Animate.css ships classes for.
 - A reader who asks for reduced motion, and printed output, get no animation.

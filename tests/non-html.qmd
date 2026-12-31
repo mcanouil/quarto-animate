@@ -1,0 +1,22 @@
+---
+title: "Calls in formats without JavaScript"
+format:
+  gfm: default
+  latex: default
+  typst:
+    output-ext: typ
+---
+
+{{< animate bounce "Alone in its own paragraph" >}}
+
+Before {{< animate fadeIn "several words here" >}} after.
+
+Glued({{< animate fadeIn "no spaces" >}})end.
+
+Special {{< animate tada 'Say "hi" to #1 for $5 in a_b & 100%' duration=2s >}} done.
+
+Exit {{< animate fadeOut "leaving text" >}} done.
+
+Unknown {{< animate unknown "kept text" >}} done.
+
+Nothing {{< animate bounce >}} here.

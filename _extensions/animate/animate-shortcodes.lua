@@ -189,7 +189,7 @@ end
 --- Animate shortcode handler.
 --- Main function that processes the animate shortcode and generates the appropriate HTML output.
 --- Handles parameter parsing, validation, and HTML generation for animated elements.
---- Only generates output for HTML-based formats; returns null for other formats.
+--- A format without JavaScript, or an unknown animation, gets the text only.
 ---
 --- Supported parameters:
 --- - args[1]: Animation type (e.g., "bounce", "fadeIn", "slideUp")
@@ -203,20 +203,12 @@ end
 --- @param args table Array of positional arguments from the shortcode
 --- @param kwargs table Table of named keyword arguments from the shortcode
 --- @param meta table Document metadata that may contain global animate settings
---- @return pandoc.RawInline|nil HTML span element with animation classes or null for non-HTML formats
+--- @return pandoc.RawInline|pandoc.Inlines|table HTML span, the plain text, or nothing
 --- @usage {{< animate bounce delay=1s >}}Hello World{{< /animate >}}
 --- @usage {{< animate fadeIn duration=3s repeat=infinite >}}Animated text{{< /animate >}}
 local function animate(args, kwargs, meta)
   -- Check the document configuration and this call against the schema
   checker:call('animate', args, kwargs)
-
-  -- Only process for HTML-based formats (excluding epub which won't handle animations)
-  if not quarto.doc.is_format("html:js") then
-    return {}
-  end
-
-  -- Reset module-level state on document boundary (batch render safety)
-  reset_state_if_new_document(meta)
 
   -- The schema declares both arguments required and `checker:call` above
   -- already reports a missing one by name, so only the fallback behaviour
@@ -227,6 +219,17 @@ local function animate(args, kwargs, meta)
   if str.is_empty(args[2]) then
     return {}
   end
+
+  local text = str.stringify(args[2])
+  local plain_text = pandoc.Inlines({ pandoc.Str(text) })
+
+  -- A format without JavaScript cannot animate (EPUB included), so it keeps the text only.
+  if not quarto.doc.is_format("html:js") then
+    return plain_text
+  end
+
+  -- Reset module-level state on document boundary (batch render safety)
+  reset_state_if_new_document(meta)
 
   -- Check for deprecated top-level configuration (legacy keys only)
   for _, key in ipairs({ 'duration', 'delay', 'repeat' }) do
@@ -289,7 +292,7 @@ local function animate(args, kwargs, meta)
       'Unknown animation "' .. animation_name ..
       '"; see https://animate.style/ for the supported list.'
     )
-    return {}
+    return plain_text
   end
 
   -- Build animation attributes
@@ -308,7 +311,7 @@ local function animate(args, kwargs, meta)
   local attr_style = 'style="' .. table.concat(style_parts, ';') .. '"'
 
   -- Escape the content for safe HTML insertion; the shortcode is plain-text only
-  local content = str.escape_html(str.stringify(args[2]))
+  local content = str.escape_html(text)
   return pandoc.RawInline(
     'html',
     '<span class="' .. animation .. attr_delay .. attr_repeat .. '" ' ..
