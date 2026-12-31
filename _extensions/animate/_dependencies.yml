@@ -3,26 +3,26 @@ sources:
   quarto-lua-modules:
     origin: "https://github.com/mcanouil/quarto-lua-modules"
     fetch: "{origin}/releases/download/{version}/{file}"
-    version: "2.18.0"
+    version: "2.24.0"
     licence: MIT
     files:
       engine.lua:
-        sha256: "91669c83461a46a02939c0e057f9385b8259190b581ae56c054b7ba4cbb71da1"
+        sha256: "52080321be7fb411f1344563237b9d4c0b1c9e7e8780cb29b0a57c819a17d6ab"
         runtime: any
       html.lua:
-        sha256: "e371186a0854cdf5a369eb5d1de65d112eb23c16ec6eb756fc7983de81cecae9"
+        sha256: "b0530941624dd317ba2731a3e853478877e46f94a6f10509f864a27d8ba8a0cf"
         runtime: any
       logging.lua:
         sha256: "5d99ceb89c813fbe4491310e42b4a4cff62e11dda42f01b4f61f969aa58e0706"
         runtime: any
       metadata.lua:
-        sha256: "11da3c95e4fc099cd7e0180206a42c84a7081f5695bf47de2291a702f1db296f"
+        sha256: "30319f7d35a192dce939a60d721624b7a904c6692ae2aa3318f48532e1d524b0"
         runtime: any
       schema-check.lua:
-        sha256: "a1eddae4d35b1e816b705e3d2f96273e02512db9edfbdd3c85658ca012fd2e0f"
+        sha256: "b490fa5ba1447c418e629991d8bc995417efc4863278a625d0eb762a62c1b4b2"
         runtime: any
       string.lua:
-        sha256: "7801d2f217e803951313ef86f1f899cb6350a44cbb468b2d7c28dd6911a0fadc"
+        sha256: "e92b79365d33c4b8ffa58c65b0a39a5f7f4d5da91eb7a899d0c48e6cd49a60b5"
         runtime: any
   quarto-wizard:
     origin: "https://github.com/mcanouil/quarto-wizard"

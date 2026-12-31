@@ -37,8 +37,6 @@ check() {
 
 check enabled-block 1
 check enabled-inline 1
-check disabled-block 0
-check disabled-inline 0
 check empty-result 0
 check unknown-effect 0
 
@@ -50,6 +48,28 @@ for file in disabled-block disabled-inline empty-result; do
   fi
   if grep -q '<p></p>' "_site/${file}.html"; then
     echo "FAIL ${file}: empty paragraph left behind" >&2
+    failures=$((failures + 1))
+  fi
+done
+
+# shellcheck disable=SC2016 # The dollar signs are literal text of the output.
+{
+  check_line _site/disabled-block.html '<p>Hello</p>'
+  check_line _site/disabled-block.html '<p>Say "hi" to #1 for $5 in a_b &amp; 100%</p>'
+  check_line _site/disabled-block.md 'Hello'
+  check_line _site/disabled-block.md 'Say "hi" to #1 for \$5 in a_b & 100%'
+  check_line _site/disabled-inline.html '<p>Before Hello after.</p>'
+  check_line _site/disabled-inline.html '<p>Special Say "hi" to #1 for $5 in a_b &amp; 100% done.</p>'
+  check_line _site/disabled-inline.html '<p>Nothing here.</p>'
+  check_line _site/disabled-inline.md 'Before Hello after.'
+  check_line _site/disabled-inline.md 'Special Say "hi" to #1 for \$5 in a_b & 100% done.'
+  check_line _site/disabled-inline.md 'Nothing here.'
+}
+
+# A switched off page loads nothing of the extension.
+for file in disabled-block disabled-inline; do
+  if grep -qE 'animate__|animate\.min\.css' "_site/${file}.html"; then
+    echo "FAIL ${file}: animation class or stylesheet in the page" >&2
     failures=$((failures + 1))
   fi
 done
