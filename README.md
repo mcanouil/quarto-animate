@@ -3,6 +3,7 @@
 `animate` is an extension for Quarto that provides a shortcode to play any [Animate.css](https://animate.style/) effect on a run of text.
 
 Animations are only available for HTML-based documents.
+Other formats, such as PDF and Word, print the text without the animation.
 
 ## Installation
 

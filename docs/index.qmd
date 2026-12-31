@@ -110,11 +110,7 @@ See the [Reference](reference.qmd) for every option, and the [Examples](examples
 
 HTML formats that carry JavaScript, which covers `html` and `revealjs`.
 
-::: {.callout-warning}
-In every other format the shortcode produces nothing, and the text goes with it.
-Nothing is left behind: the words are dropped from the PDF, the Word file, and the ePub.
-Keep animated text decorative, or repeat it in prose that every format keeps.
-:::
+Every other format, such as PDF, Word and EPUB, prints the text without animation.
 
 ## Links
 

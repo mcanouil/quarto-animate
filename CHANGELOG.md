@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A format without JavaScript, such as PDF, Word, Typst or EPUB, now prints the text of a call without animation.
+
 ## 1.9.1 (2026-12-30)
 
 - fix: A call that writes nothing, such as one in Typst or with an unknown animation, no longer shows `?lua-shortcode` on Quarto 2.

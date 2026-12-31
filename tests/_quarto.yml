@@ -7,3 +7,4 @@ project:
     - disabled-block.qmd
     - disabled-inline.qmd
     - empty-result.qmd
+    - non-html.qmd
