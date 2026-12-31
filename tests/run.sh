@@ -6,8 +6,6 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 rsync -a --delete ../_extensions/ _extensions/
-# `keep-typ` writes next to the source, so remove the last one before the render.
-rm -f non-html.typ
 quarto render . --quiet
 
 failures=0
@@ -52,7 +50,7 @@ check_line() {
   fi
 }
 
-for file in _site/non-html.md non-html.typ _site/non-html.tex; do
+for file in _site/non-html.md _site/non-html.typ _site/non-html.tex; do
   check_line "${file}" 'Alone in its own paragraph'
   check_line "${file}" 'Before several words here after.'
   check_line "${file}" 'Glued(no spaces)end.'
@@ -63,7 +61,7 @@ done
 # shellcheck disable=SC2016 # The dollar signs are literal text of the output.
 {
   check_line _site/non-html.md 'Special Say "hi" to #1 for \$5 in a_b & 100% done.'
-  check_line non-html.typ 'Special Say \"hi\" to \#1 for \$5 in a\_b & 100% done.'
+  check_line _site/non-html.typ 'Special Say \"hi\" to \#1 for \$5 in a\_b & 100% done.'
   check_line _site/non-html.tex 'Special Say "hi" to \#1 for \$5 in a\_b \& 100\% done.'
 }
 
