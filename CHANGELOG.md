@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- fix: A format without JavaScript, such as PDF, Word, Typst or EPUB, now prints the text of a call without animation.
+- fix: A format without JavaScript, such as PDF, Word, Typst or EPUB, now prints the text of a call without animation. (#96)
 
 ## 1.9.1 (2026-12-30)
 
