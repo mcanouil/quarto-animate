@@ -13,7 +13,7 @@ Before {{< animate fadeIn "several words here" >}} after.
 
 Glued({{< animate fadeIn "no spaces" >}})end.
 
-Special {{< animate tada 'Say "hi" to #1 for $5 in a_b & 100%' duration=2s >}} done.
+Special {{< animate tada 'Say "hi" to #1 for $5 in a_b & 100%' duration="2s" >}} done.
 
 Exit {{< animate fadeOut "leaving text" >}} done.
 

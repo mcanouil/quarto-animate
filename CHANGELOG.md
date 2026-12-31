@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: A call on a page with `enabled: false` now prints its text in every format, instead of nothing. (#98)
+- fix: A wrong option no longer stops a Quarto 2 build. Both versions now show a warning and write the page.
 
 ## 1.10.0 (2026-12-31)
 
