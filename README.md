@@ -8,7 +8,7 @@ Other formats, such as PDF and Word, print the text without the animation.
 ## Installation
 
 ```sh
-quarto add mcanouil/quarto-animate@1.9.1
+quarto add mcanouil/quarto-animate@1.10.0
 ```
 
 This will install the extension under the `_extensions` subdirectory.
