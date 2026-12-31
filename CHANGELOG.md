@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A call on a page with `enabled: false` now prints its text in every format, instead of nothing. (#98)
+
 ## 1.10.0 (2026-12-31)
 
 - fix: A call in a format without JavaScript, such as PDF, Word, Typst or EPUB, or with an unknown animation in any format, now prints its text without animation. (#96)

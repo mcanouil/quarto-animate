@@ -186,6 +186,16 @@ local function reset_state_if_new_document(meta)
   end
 end
 
+--- The text of a call without its animation.
+--- @param args table Array of positional arguments from the shortcode
+--- @return pandoc.Inlines|nil The text, or nil when the call has none
+local function text_only(args)
+  if str.is_empty(args[2]) then
+    return nil
+  end
+  return pandoc.Inlines({ pandoc.Str(str.stringify(args[2])) })
+end
+
 --- Animate shortcode handler.
 --- Main function that processes the animate shortcode and generates the appropriate HTML output.
 --- Handles parameter parsing, validation, and HTML generation for animated elements.
@@ -220,12 +230,9 @@ local function animate(args, kwargs, meta)
     return {}
   end
 
-  local text = str.stringify(args[2])
-  local plain_text = pandoc.Inlines({ pandoc.Str(text) })
-
   -- A format without JavaScript cannot animate (EPUB included), so it keeps the text only.
   if not quarto.doc.is_format("html:js") then
-    return plain_text
+    return text_only(args)
   end
 
   -- Reset module-level state on document boundary (batch render safety)
@@ -292,7 +299,7 @@ local function animate(args, kwargs, meta)
       'Unknown animation "' .. animation_name ..
       '"; see https://animate.style/ for the supported list.'
     )
-    return plain_text
+    return text_only(args)
   end
 
   -- Build animation attributes
@@ -311,7 +318,7 @@ local function animate(args, kwargs, meta)
   local attr_style = 'style="' .. table.concat(style_parts, ';') .. '"'
 
   -- Escape the content for safe HTML insertion; the shortcode is plain-text only
-  local content = str.escape_html(text)
+  local content = str.escape_html(str.stringify(args[2]))
   return pandoc.RawInline(
     'html',
     '<span class="' .. animation .. attr_delay .. attr_repeat .. '" ' ..
@@ -321,9 +328,9 @@ end
 
 --- Module export table.
 --- Defines the shortcodes available to Quarto for processing.
---- `check.shortcode` checks the document options once and renders nothing when
---- `extensions.animate.enabled` is false.
+--- `check.shortcode` checks the document options once and prints the text only
+--- when `extensions.animate.enabled` is false.
 --- @type table<string, function> Table mapping shortcode names to handler functions
 return {
-  ["animate"] = check.shortcode(checker, animate)
+  ["animate"] = check.shortcode(checker, animate, text_only)
 }

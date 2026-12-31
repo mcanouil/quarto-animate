@@ -55,6 +55,23 @@ An attribute on the shortcode wins over the metadata, and the metadata wins over
 
 A CSS time needs its unit: `2s` or `500ms`, never a bare number.
 
+## Turning it off
+
+Set `enabled: false` under `extensions.animate` to switch the extension off.
+Do this in the front matter of one page, or in `_quarto.yml` for a whole project.
+
+```yaml
+extensions:
+  animate:
+    enabled: false
+```
+
+A page with the switch off shows the text of each call, without animation, in every format.
+The page loads no stylesheet or script of the extension, and the calls are not validated.
+A call without text prints nothing.
+
+The default is `true`.
+
 ## What the timing values actually do
 
 `duration` and `direction` are written into the span's `style` attribute, so they apply exactly as given.
