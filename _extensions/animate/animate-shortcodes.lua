@@ -189,7 +189,7 @@ end
 --- Animate shortcode handler.
 --- Main function that processes the animate shortcode and generates the appropriate HTML output.
 --- Handles parameter parsing, validation, and HTML generation for animated elements.
---- A format without JavaScript gets the text only.
+--- A format without JavaScript, or an unknown animation, gets the text only.
 ---
 --- Supported parameters:
 --- - args[1]: Animation type (e.g., "bounce", "fadeIn", "slideUp")
@@ -220,9 +220,12 @@ local function animate(args, kwargs, meta)
     return {}
   end
 
+  local text = str.stringify(args[2])
+  local plain_text = pandoc.Inlines({ pandoc.Str(text) })
+
   -- A format without JavaScript cannot animate (EPUB included), so it keeps the text only.
   if not quarto.doc.is_format("html:js") then
-    return pandoc.Inlines({ pandoc.Str(str.stringify(args[2])) })
+    return plain_text
   end
 
   -- Reset module-level state on document boundary (batch render safety)
@@ -289,7 +292,7 @@ local function animate(args, kwargs, meta)
       'Unknown animation "' .. animation_name ..
       '"; see https://animate.style/ for the supported list.'
     )
-    return {}
+    return plain_text
   end
 
   -- Build animation attributes
@@ -308,7 +311,7 @@ local function animate(args, kwargs, meta)
   local attr_style = 'style="' .. table.concat(style_parts, ';') .. '"'
 
   -- Escape the content for safe HTML insertion; the shortcode is plain-text only
-  local content = str.escape_html(str.stringify(args[2]))
+  local content = str.escape_html(text)
   return pandoc.RawInline(
     'html',
     '<span class="' .. animation .. attr_delay .. attr_repeat .. '" ' ..

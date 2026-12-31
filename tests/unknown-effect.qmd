@@ -1,0 +1,8 @@
+---
+title: "Calls with an unknown effect"
+format: html
+---
+
+{{< animate unknown "Alone a < b & c" >}}
+
+Before {{< animate unknown "kept text" >}} after.

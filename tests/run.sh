@@ -1,14 +1,29 @@
 #!/usr/bin/env bash
 # Render the fixtures and check the `enabled` switch of the animate shortcode,
-# and the text that formats without JavaScript keep.
+# and the text that a call without animation keeps.
 # Run from any directory: bash tests/run.sh
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 rsync -a --delete ../_extensions/ _extensions/
-quarto render . --quiet
+log=$(mktemp)
+trap 'rm -f "${log}"' EXIT
+quarto render . >"${log}" 2>&1 || {
+  cat "${log}" >&2
+  exit 1
+}
 
 failures=0
+check_line() {
+  local file=$1 expected=$2
+  if grep -qxF -- "${expected}" "${file}"; then
+    echo "ok   ${file}: ${expected}"
+  else
+    echo "FAIL ${file}: missing line: ${expected}" >&2
+    failures=$((failures + 1))
+  fi
+}
+
 check() {
   local file=$1 expected=$2 count
   count=$(grep -c 'animate__animated animate__bounce' "_site/${file}.html" || true)
@@ -25,6 +40,7 @@ check enabled-inline 1
 check disabled-block 0
 check disabled-inline 0
 check empty-result 0
+check unknown-effect 0
 
 # A disabled call, or one with an empty result, leaves no placeholder and no empty paragraph.
 for file in disabled-block disabled-inline empty-result; do
@@ -38,18 +54,17 @@ for file in disabled-block disabled-inline empty-result; do
   fi
 done
 
+check_line _site/unknown-effect.html '<p>Alone a &lt; b &amp; c</p>'
+check_line _site/unknown-effect.html '<p>Before kept text after.</p>'
+if grep -q 'Unknown animation "unknown"' "${log}"; then
+  echo "ok   warning for the unknown effect"
+else
+  echo "FAIL no warning for the unknown effect" >&2
+  failures=$((failures + 1))
+fi
+
 # A format without JavaScript prints the text of the call, and keeps the spaces around it.
 # Each writer escapes special characters in its own way.
-check_line() {
-  local file=$1 expected=$2
-  if grep -qxF -- "${expected}" "${file}"; then
-    echo "ok   ${file}: ${expected}"
-  else
-    echo "FAIL ${file}: missing line: ${expected}" >&2
-    failures=$((failures + 1))
-  fi
-}
-
 for file in _site/non-html.md _site/non-html.typ _site/non-html.tex; do
   check_line "${file}" 'Alone in its own paragraph'
   check_line "${file}" 'Before several words here after.'
