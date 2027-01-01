@@ -6,7 +6,7 @@
 - fix: A wrong option no longer stops a Quarto 2 build. Both versions now show a warning and write the page. (#99)
 - fix: `repeat: infinite` in the document options no longer gives a warning. (#101)
 - fix: The `duration`, `delay` and `repeat` defaults now reach the page on Quarto 2, which ignored them. (#100)
-- fix: The snippet and the examples quote numeric values, which Quarto 2 requires. (#100)
+- fix: The snippet quotes its times, such as `2s`, which Quarto 2 requires in a shortcode. (#100)
 
 ## 1.10.0 (2026-12-31)
 

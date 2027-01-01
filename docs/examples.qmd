@@ -40,7 +40,7 @@ The [Reference](reference.qmd#limitations) records the same behaviour.
 
 | Source | Renders as |
 | --- | --- |
-| `{{{< animate tada "Three times" repeat="3" >}}}` | {{< animate tada "Three times" repeat="3" >}} |
+| `{{{< animate tada "Three times" repeat=3 >}}}` | {{< animate tada "Three times" repeat=3 >}} |
 | `{{{< animate heartBeat "Forever" repeat=infinite >}}}` | {{< animate heartBeat "Forever" repeat=infinite >}} |
 
 : Repeating an animation. {.striped .hover tbl-colwidths="[60,40]"}
@@ -49,8 +49,8 @@ The [Reference](reference.qmd#limitations) records the same behaviour.
 
 | Source | Renders as |
 | --- | --- |
-| `{{{< animate bounce "Reverse" direction=reverse repeat="2" >}}}` | {{< animate bounce "Reverse" direction=reverse repeat="2" >}} |
-| `{{{< animate bounce "Alternate" direction=alternate repeat="2" >}}}` | {{< animate bounce "Alternate" direction=alternate repeat="2" >}} |
+| `{{{< animate bounce "Reverse" direction=reverse repeat=2 >}}}` | {{< animate bounce "Reverse" direction=reverse repeat=2 >}} |
+| `{{{< animate bounce "Alternate" direction=alternate repeat=2 >}}}` | {{< animate bounce "Alternate" direction=alternate repeat=2 >}} |
 
 : Playing an animation backwards. {.striped .hover tbl-colwidths="[60,40]"}
 
