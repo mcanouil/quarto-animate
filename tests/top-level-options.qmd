@@ -14,7 +14,11 @@ _quarto:
         regex: 'Top-level "animate" configuration is deprecated'
       ensureFileRegexMatches:
         -
-          - 'animate__bounce animate__delay-2s animate__repeat-1" style="display: inline-block;animation-duration:3s">Hello<'
+          - 'animate__bounce [^>]*>Hello<'
+        -
+          - 'animate__delay-3s'
+          - 'animate__repeat-2'
+          - 'animation-duration:1s'
 ---
 
 {{< animate bounce "Hello" >}}

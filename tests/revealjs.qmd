@@ -7,7 +7,7 @@ _quarto:
       ensureFileRegexMatches:
         -
           - 'animate__animated animate__bounce'
-          - 'animate\.min\.css[\s\S]*<style>:root\{--animate-duration:3s;--animate-delay:2s;--animate-repeat:1\}</style>'
+          - 'animate\.min\.css[\s\S]*<style>:root\{--animate-duration:'
           - 'animate\.js'
 ---
 

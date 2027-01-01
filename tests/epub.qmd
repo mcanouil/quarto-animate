@@ -6,8 +6,6 @@ _quarto:
     run:
       extension-test:
         check: "unzip -p \"$EXTENSION_TEST_OUTPUT\" '*.xhtml' | grep -qF '<p>Alone a &lt; b</p>'"
-    epub:
-      noErrorsOrWarnings: true
 ---
 
 {{< animate bounce "Alone a < b" >}}

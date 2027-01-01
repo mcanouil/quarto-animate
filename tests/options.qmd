@@ -1,22 +1,22 @@
 ---
-title: "Options"
+title: "Options and attributes"
 format: html
 extensions:
   animate:
     duration: 1s
     delay: 3s
-    repeat: 2
+    repeat: infinite
     direction: reverse
 _quarto:
   tests:
     html:
       ensureFileRegexMatches:
         -
-          - ':root\{--animate-duration:1s;--animate-delay:3s;--animate-repeat:2\}'
-          - 'animate__delay-3s'
-          - 'animate__repeat-2'
-          - 'animation-duration:1s'
-          - 'animation-direction:reverse'
+          - ':root\{--animate-duration:1s;--animate-delay:3s;--animate-repeat:infinite\}'
+          - 'animate__delay-3s animate__infinite"[^>]*;animation-duration:1s;animation-direction:reverse">Options<'
+          - 'animate__delay-4s animate__repeat-2"[^>]*;animation-duration:500ms;animation-direction:alternate">Attributes<'
 ---
 
-{{< animate bounce "Hello" >}}
+{{< animate bounce "Options" >}}
+
+{{< animate bounce "Attributes" duration="500ms" delay="4s" repeat="2" direction="alternate" >}}
