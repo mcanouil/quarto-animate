@@ -83,6 +83,14 @@ else
   failures=$((failures + 1))
 fi
 
+# The option accepts `infinite`, as the shortcode attribute does.
+if grep -q 'animate__infinite' _site/repeat-infinite.html && ! grep -q 'repeat: must be' "${log}"; then
+  echo "ok   infinite repeat as an option"
+else
+  echo "FAIL infinite repeat as an option: class missing, or warning from the schema" >&2
+  failures=$((failures + 1))
+fi
+
 # A format without JavaScript prints the text of the call, and keeps the spaces around it.
 # Each writer escapes special characters in its own way.
 for file in _site/non-html.md _site/non-html.typ _site/non-html.tex; do

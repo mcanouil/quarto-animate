@@ -18,8 +18,9 @@ options:
     pattern: "^\\d+\\.?\\d*m?s$"
     description: "Default delay before the animation starts (e.g., '2s', '500ms')."
   repeat:
-    type: integer
+    type: [integer, string]
     default: "1"
+    pattern: "^([1-9]\\d*|infinite)$"
     description: "Default number of animation repetitions (e.g., '1', '3', 'infinite')."
   stagger:
     type: string
