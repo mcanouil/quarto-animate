@@ -1,0 +1,12 @@
+---
+title: "Timing variables"
+format: revealjs
+---
+
+## First
+
+{{< animate bounce "first" delay="1s" repeat="2" >}}
+
+## Second
+
+{{< animate bounce "second" delay="5s" >}}

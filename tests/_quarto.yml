@@ -10,3 +10,5 @@ project:
     - repeat-infinite.qmd
     - unknown-effect.qmd
     - non-html.qmd
+    - variables-page.qmd
+    - variables-deck.qmd

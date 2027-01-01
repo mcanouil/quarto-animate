@@ -6,7 +6,7 @@
 	},
 	"Animate with options": {
 		"prefix": "animate-opts",
-		"body": "{{< animate ${1:bounce} \"${2:text}\" duration=${3:1s} delay=${4:0s} repeat=${5:1} >}}",
+		"body": "{{< animate ${1:bounce} \"${2:text}\" duration=\"${3:1s}\" delay=\"${4:0s}\" repeat=\"${5:1}\" >}}",
 		"description": "Animate text with duration, delay, and repeat options"
 	},
 	"Animate with stagger": {
