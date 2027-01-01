@@ -1,14 +1,2 @@
 project:
-  type: default
-  output-dir: _site
-  render:
-    - enabled-block.qmd
-    - enabled-inline.qmd
-    - disabled-block.qmd
-    - disabled-inline.qmd
-    - empty-result.qmd
-    - repeat-infinite.qmd
-    - unknown-effect.qmd
-    - non-html.qmd
-    - variables-page.qmd
-    - variables-deck.qmd
+  type: extension-test
