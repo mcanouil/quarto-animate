@@ -7,5 +7,6 @@ project:
     - disabled-block.qmd
     - disabled-inline.qmd
     - empty-result.qmd
+    - repeat-infinite.qmd
     - unknown-effect.qmd
     - non-html.qmd
