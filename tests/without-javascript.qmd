@@ -1,0 +1,44 @@
+---
+title: "Formats without JavaScript"
+format:
+  gfm: default
+  latex: default
+  typst:
+    keep-typ: true
+_quarto:
+  tests:
+    gfm:
+      ensureFileRegexMatches:
+        -
+          - '^Alone$'
+          - '^Before several words here after\.$'
+          - '^Glued\(no spaces\)end\.$'
+          - '^Exit leaving text done\.$'
+          - '^Special Say "hi" to #1 for \\\$5 in a_b & 100% done\.$'
+    latex:
+      ensureFileRegexMatches:
+        -
+          - '^Alone$'
+          - '^Before several words here after\.$'
+          - '^Glued\(no spaces\)end\.$'
+          - '^Exit leaving text done\.$'
+          - '^Special Say "hi" to \\#1 for \\\$5 in a\\_b \\& 100\\% done\.$'
+    typst:
+      ensureTypstFileRegexMatches:
+        -
+          - '^Alone$'
+          - '^Before several words here after\.$'
+          - '^Glued\(no spaces\)end\.$'
+          - '^Exit leaving text done\.$'
+          - '^Special Say \\"hi\\" to \\#1 for \\\$5 in a\\_b & 100% done\.$'
+---
+
+{{< animate bounce "Alone" >}}
+
+Before {{< animate fadeIn "several words here" >}} after.
+
+Glued({{< animate fadeIn "no spaces" >}})end.
+
+Exit {{< animate fadeOut "leaving text" >}} done.
+
+Special {{< animate tada 'Say "hi" to #1 for $5 in a_b & 100%' duration="2s" >}} done.

@@ -1,9 +1,0 @@
----
-title: "Infinite repeat as an option"
-extensions:
-  animate:
-    repeat: infinite
-format: html
----
-
-{{< animate bounce "Hello" >}}

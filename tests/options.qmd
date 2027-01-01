@@ -1,0 +1,25 @@
+---
+title: "Options"
+format: html
+extensions:
+  animate:
+    duration: 1s
+    delay: 3s
+    repeat: 2
+    direction: reverse
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "add_html_dependency ignores `head`, so the page loses the animation variables, quarto-dev/q2#1744"
+    html:
+      ensureFileRegexMatches:
+        -
+          - '--animate-duration:1s;--animate-delay:3s;--animate-repeat:2\}'
+          - 'animate__delay-3s'
+          - 'animate__repeat-2'
+          - 'animation-duration:1s'
+          - 'animation-direction:reverse'
+---
+
+{{< animate bounce "Hello" >}}

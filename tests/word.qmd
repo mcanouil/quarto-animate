@@ -1,0 +1,14 @@
+---
+title: "Word"
+format: docx
+_quarto:
+  tests:
+    docx:
+      ensureDocxRegexMatches:
+        -
+          - '>Alone a &lt; b<'
+        -
+          - 'animate__'
+---
+
+{{< animate bounce "Alone a < b" >}}

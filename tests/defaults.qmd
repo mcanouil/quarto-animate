@@ -1,0 +1,22 @@
+---
+title: "Defaults"
+format: html
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "add_html_dependency ignores `head`, so the page loses the animation variables, quarto-dev/q2#1744"
+    html:
+      ensureFileRegexMatches:
+        -
+          - '--animate-duration:3s;--animate-delay:2s;--animate-repeat:1\}'
+          - 'animate\.min\.css'
+          - '<p><span class="animate__animated animate__bounce animate__delay-2s animate__repeat-1" style="display: inline-block;animation-duration:3s">Alone &lt;b&gt; &amp; c</span></p>'
+          - 'Before <span class="animate__animated animate__bounce [^>]*>inline</span> after'
+        -
+          - 'animation-direction'
+---
+
+{{< animate bounce "Alone <b> & c" >}}
+
+Before {{< animate bounce "inline" >}} after.

@@ -1,0 +1,25 @@
+---
+title: "Stagger"
+format: html
+extensions:
+  animate:
+    delay: 1s
+    stagger: 1s
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "add_html_dependency ignores `head`, so the page loses the animation variables, quarto-dev/q2#1744"
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'animate__delay-1s [^>]*>one<'
+          - 'animate__delay-2s [^>]*>two<'
+          - 'animate__delay-1500ms [^>]*>three<'
+---
+
+{{< animate bounce "one" >}}
+
+{{< animate bounce "two" >}}
+
+{{< animate bounce "three" stagger="250ms" >}}
