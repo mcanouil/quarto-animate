@@ -16,4 +16,4 @@ _quarto:
 
 {{< animate bounce "Alone <b> & c" >}}
 
-Before {{< animate bounce "inline" >}} after.
+Before {{< animate bounce "inline" duration="1s" >}} after.
