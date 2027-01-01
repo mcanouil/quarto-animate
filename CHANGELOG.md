@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.10.1 (2027-01-01)
+
 - fix: A call on a page with `enabled: false` now prints its text in every format, instead of nothing. (#98)
 - fix: A wrong option no longer stops a Quarto 2 build. Both versions now show a warning and write the page. (#99)
 - fix: `repeat: infinite` in the document options no longer gives a warning. (#101)
