@@ -19,7 +19,7 @@ description: "The complete animate configuration: shortcode arguments, timing at
 : Arguments of the `animate` shortcode. {.striped .hover tbl-colwidths="[15,13,12,60]"}
 
 Both arguments are positional and both are required.
-Calling the shortcode without either writes an error and renders nothing.
+If one of them is missing, the call gives a warning and prints nothing.
 
 ::: {.callout-note}
 The text is plain text.
