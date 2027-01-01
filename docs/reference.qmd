@@ -8,7 +8,7 @@ description: "The complete animate configuration: shortcode arguments, timing at
 
 ```markdown
 {{{< animate <effect> "<text>" >}}}
-{{{< animate <effect> "<text>" duration=... delay=... repeat=... stagger=... direction=... >}}}
+{{{< animate <effect> "<text>" duration="..." delay="..." repeat="..." stagger="..." direction=... >}}}
 ```
 
 | Argument | Type | Required | Description |
@@ -54,6 +54,9 @@ extensions:
 An attribute on the shortcode wins over the metadata, and the metadata wins over the defaults above.
 
 A CSS time needs its unit: `2s` or `500ms`, never a bare number.
+
+In a shortcode, quote a time on Quarto 2, as in `duration="2s"`, because an unquoted `2s` stops the render with an error.
+Quarto 1 accepts both forms.
 
 ## Turning it off
 

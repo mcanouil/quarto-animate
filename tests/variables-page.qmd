@@ -1,0 +1,11 @@
+---
+title: "Timing variables"
+format: html
+extensions:
+  animate:
+    duration: 4s
+---
+
+{{< animate bounce "first" delay="1s" repeat="2" >}}
+
+{{< animate bounce "second" delay="5s" repeat="3" duration="9s" >}}

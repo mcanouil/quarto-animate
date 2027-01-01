@@ -2,21 +2,32 @@
 # Render the fixtures and check the `enabled` switch of the animate shortcode,
 # and the text that a call without animation keeps.
 # Run from any directory: bash tests/run.sh
+# Set QUARTO to check another engine: QUARTO=/path/to/q2 bash tests/run.sh
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 rsync -a --delete ../_extensions/ _extensions/
 log=$(mktemp)
 trap 'rm -f "${log}"' EXIT
-quarto render . >"${log}" 2>&1 || {
-  cat "${log}" >&2
-  exit 1
+render() {
+  "${QUARTO:-quarto}" render "$@" >>"${log}" 2>&1 || {
+    cat "${log}" >&2
+    exit 1
+  }
 }
+
+render .
+# Quarto 2 renders only the first format of a document, so ask for each other one.
+render disabled-block.qmd --to gfm
+render disabled-inline.qmd --to gfm
+render non-html.qmd --to latex
+render non-html.qmd --to typst
 
 failures=0
 check_line() {
   local file=$1 expected=$2
-  if grep -qxF -- "${expected}" "${file}"; then
+  # Quarto 2 writes `&quot;` for a quote in HTML, and keeps both spaces around an empty call.
+  if sed -e 's/&quot;/"/g' -e 's/  */ /g' "${file}" | grep -xF -- "${expected}" >/dev/null; then
     echo "ok   ${file}: ${expected}"
   else
     echo "FAIL ${file}: missing line: ${expected}" >&2
@@ -76,7 +87,14 @@ done
 
 check_line _site/unknown-effect.html '<p>Alone a &lt; b &amp; c</p>'
 check_line _site/unknown-effect.html '<p>Before kept text after.</p>'
-if grep -q 'Unknown animation "unknown"' "${log}"; then
+warning='Unknown animation "unknown"'
+# Quarto 2 prints the first warning of a shortcode call again in place of the second,
+# so only the schema warning shows there (2.0.56 and 2.0.57 nightly).
+version=$("${QUARTO:-quarto}" --version)
+if [[ ${version} == q2* ]]; then
+  warning='got unknown\.'
+fi
+if grep -q "${warning}" "${log}"; then
   echo "ok   warning for the unknown effect"
 else
   echo "FAIL no warning for the unknown effect" >&2
@@ -107,5 +125,23 @@ done
   check_line _site/non-html.typ 'Special Say \"hi\" to \#1 for \$5 in a\_b & 100% done.'
   check_line _site/non-html.tex 'Special Say "hi" to \#1 for \$5 in a\_b \& 100\% done.'
 }
+
+# The timing variables of the first call reach the page once, after the
+# stylesheet that sets their defaults.
+check_variables() {
+  local file=$1 style=$2 count css_line style_line
+  count=$(grep -c -- '<style>:root{--animate-duration:' "_site/${file}.html" || true)
+  css_line=$(grep -n 'animate\.min\.css' "_site/${file}.html" | head -n 1 | cut -d: -f1 || true)
+  style_line=$(grep -nF -- "${style}" "_site/${file}.html" | head -n 1 | cut -d: -f1 || true)
+  if [ "${count}" = 1 ] && [ -n "${css_line}" ] && [ -n "${style_line}" ] && [ "${style_line}" -gt "${css_line}" ]; then
+    echo "ok   ${file}: ${style}"
+  else
+    echo "FAIL ${file}: expected one ${style} after the stylesheet, found ${count} block(s)" >&2
+    failures=$((failures + 1))
+  fi
+}
+
+check_variables variables-page '<style>:root{--animate-duration:4s;--animate-delay:1s;--animate-repeat:2}</style>'
+check_variables variables-deck '<style>:root{--animate-duration:3s;--animate-delay:1s;--animate-repeat:2}</style>'
 
 exit "${failures}"

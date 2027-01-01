@@ -89,6 +89,11 @@ local deprecation_warning_shown = false
 --- @type integer
 local stagger_index = 0
 
+--- Whether the document already holds the animate dependency and its variables.
+--- Reset when a new document begins (see reset_state_if_new_document).
+--- @type boolean
+local dependency_added = false
+
 --- Sentinel used to detect the start of a new document in batch renders.
 --- Compared against pandoc.utils.stringify of the title (best-effort).
 --- @type any
@@ -183,6 +188,7 @@ local function reset_state_if_new_document(meta)
     last_document_key = key
     deprecation_warning_shown = false
     stagger_index = 0
+    dependency_added = false
   end
 end
 
@@ -269,14 +275,17 @@ local function animate(args, kwargs, meta)
   end
 
   -- Ensure required dependencies are loaded
-  html_mod.ensure_html_dependency({
-    name = 'animate',
-    version = '4.1.1',
-    stylesheets = { "animate.min.css" },
-    head = "<style>:root{--animate-duration:" .. duration ..
-        ";--animate-delay:" .. base_delay ..
-        ";--animate-repeat:" .. repeat_value .. "}</style>"
-  })
+  if not dependency_added then
+    engine.add_html_dependency({
+      name = 'animate',
+      version = '4.1.1',
+      stylesheets = { "animate.min.css" },
+      head = "<style>:root{--animate-duration:" .. duration ..
+          ";--animate-delay:" .. base_delay ..
+          ";--animate-repeat:" .. repeat_value .. "}</style>"
+    })
+    dependency_added = true
+  end
 
   -- Add RevealJS-specific JavaScript if needed
   if quarto.doc.is_format("revealjs") then
