@@ -3,14 +3,11 @@ title: "Reveal.js"
 format: revealjs
 _quarto:
   tests:
-    run:
-      extension-test:
-        q2: "add_html_dependency ignores `head`, so the page loses the animation variables, quarto-dev/q2#1744"
     revealjs:
       ensureFileRegexMatches:
         -
           - 'animate__animated animate__bounce'
-          - 'animate\.min\.css'
+          - 'animate\.min\.css[\s\S]*<style>:root\{--animate-duration:3s;--animate-delay:2s;--animate-repeat:1\}</style>'
           - 'animate\.js'
 ---
 

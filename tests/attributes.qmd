@@ -9,9 +9,6 @@ extensions:
     direction: reverse
 _quarto:
   tests:
-    run:
-      extension-test:
-        q2: "add_html_dependency ignores `head`, so the page loses the animation variables, quarto-dev/q2#1744"
     html:
       ensureFileRegexMatches:
         -
