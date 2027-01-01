@@ -1,6 +1,0 @@
----
-title: "Shortcode in inline context, enabled"
-format: html
----
-
-Before {{< animate bounce "Hello" >}} after.

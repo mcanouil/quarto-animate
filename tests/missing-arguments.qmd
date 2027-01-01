@@ -1,0 +1,31 @@
+---
+title: "Missing arguments"
+format: html
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'needs its "animation" argument'
+          count: 2
+        - level: WARN
+          regex: 'needs its "content" argument'
+          count: 4
+      ensureFileRegexMatches:
+        -
+          - '<p>Before after\.</p>'
+          - '<p>Nothing here\.</p>'
+        -
+          - 'animate__animated'
+          - '\?animate'
+          - '<p></p>'
+---
+
+{{< animate >}}
+
+{{< animate bounce >}}
+
+Before {{< animate >}} after.
+
+Nothing {{< animate bounce >}} here.

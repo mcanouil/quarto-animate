@@ -1,0 +1,19 @@
+---
+title: "Defaults"
+format: html
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'animate\.min\.css[\s\S]*<style>:root\{--animate-duration:3s;--animate-delay:2s;--animate-repeat:1\}</style>'
+          - '<p><span class="animate__animated animate__bounce animate__delay-2s animate__repeat-1" style="display: inline-block;animation-duration:3s">Alone &lt;b&gt; &amp; c</span></p>'
+          - 'Before <span class="animate__animated animate__bounce [^>]*>inline</span> after'
+        -
+          - 'animation-direction'
+          - ':root\{--animate-duration[\s\S]*:root\{--animate-duration'
+---
+
+{{< animate bounce "Alone <b> & c" >}}
+
+Before {{< animate bounce "inline" duration="1s" >}} after.

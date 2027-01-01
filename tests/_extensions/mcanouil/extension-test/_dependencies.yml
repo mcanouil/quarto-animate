@@ -1,0 +1,12 @@
+schema: 1
+sources:
+  quarto-wizard:
+    origin: "https://github.com/mcanouil/quarto-wizard"
+    fetch: "{origin}/releases/download/{version}/{file}"
+    version: "2.7.0"
+    licence: MIT
+    tag-prefix: schema-v
+    files:
+      schema.lua:
+        sha256: "14765e312387db838fce8e0b2febbd3b43a7f0044893a403649bd660979e2c47"
+        runtime: any

@@ -1,0 +1,36 @@
+---
+title: "Invalid values"
+format: html
+extensions:
+  animate:
+    duration: 2
+    delay: fast
+    repeat: 0
+    stagger: 1
+    direction: sideways
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Invalid duration value "2"'
+          count: 1
+        - level: WARN
+          regex: 'Invalid delay value "fast"'
+          count: 1
+        - level: WARN
+          regex: 'Invalid repeat value "0"'
+          count: 1
+        - level: WARN
+          regex: 'Invalid stagger value "1"'
+          count: 1
+        - level: WARN
+          regex: 'Invalid direction value "sideways"'
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - 'animate__bounce animate__delay-2s animate__repeat-1" style="display: inline-block;animation-duration:3s">Hello<'
+---
+
+{{< animate bounce "Hello" >}}

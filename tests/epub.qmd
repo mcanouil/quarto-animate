@@ -1,0 +1,11 @@
+---
+title: "EPUB"
+format: epub
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: "unzip -p \"$EXTENSION_TEST_OUTPUT\" '*.xhtml' | grep -qF '<p>Alone a &lt; b</p>'"
+---
+
+{{< animate bounce "Alone a < b" >}}

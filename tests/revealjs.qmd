@@ -1,0 +1,16 @@
+---
+title: "Reveal.js"
+format: revealjs
+_quarto:
+  tests:
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - 'animate__animated animate__bounce'
+          - 'animate\.min\.css[\s\S]*<style>:root\{--animate-duration:'
+          - 'animate\.js'
+---
+
+## Slide
+
+{{< animate bounce "Hello" >}}

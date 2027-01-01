@@ -1,0 +1,31 @@
+---
+title: "Enabled off"
+format: html
+extensions:
+  animate:
+    enabled: false
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '<p>Alone</p>'
+          - '<p>Before inline after\.</p>'
+          - '<p>Special Say (?:"|&quot;)hi(?:"|&quot;) to #1 for \$5 in a_b &amp; 100% done\.</p>'
+          - '<p>Nothing +here\.</p>'
+        -
+          - 'animate__'
+          - 'animate\.min\.css'
+          - '\?animate'
+          - '<p></p>'
+---
+
+{{< animate bounce "Alone" >}}
+
+{{< animate bounce >}}
+
+Before {{< animate bounce "inline" >}} after.
+
+Special {{< animate tada 'Say "hi" to #1 for $5 in a_b & 100%' >}} done.
+
+Nothing {{< animate bounce >}} here.

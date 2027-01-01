@@ -1,0 +1,22 @@
+---
+title: "Stagger"
+format: html
+extensions:
+  animate:
+    delay: 1s
+    stagger: 1s
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'animate__delay-1s [^>]*>one<'
+          - 'animate__delay-2s [^>]*>two<'
+          - 'animate__delay-1500ms [^>]*>three<'
+---
+
+{{< animate bounce "one" >}}
+
+{{< animate bounce "two" >}}
+
+{{< animate bounce "three" stagger="250ms" >}}

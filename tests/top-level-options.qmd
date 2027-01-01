@@ -1,0 +1,24 @@
+---
+title: "Top-level options"
+format: html
+animate:
+  duration: 1s
+  delay: 3s
+  repeat: 2
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        level: WARN
+        regex: 'Top-level "animate" configuration is deprecated'
+      ensureFileRegexMatches:
+        -
+          - 'animate__bounce [^>]*>Hello<'
+        -
+          - 'animate__delay-3s'
+          - 'animate__repeat-2'
+          - 'animation-duration:1s'
+---
+
+{{< animate bounce "Hello" >}}

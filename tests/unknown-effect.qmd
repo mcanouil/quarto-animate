@@ -1,8 +1,22 @@
 ---
-title: "Calls with an unknown effect"
+title: "Unknown effect"
 format: html
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        level: WARN
+        regex: 'Unknown animation "unknown"'
+        count: 2
+      ensureFileRegexMatches:
+        -
+          - '<p>Alone a &lt; b &amp; c</p>'
+          - '<p>Before inline after\.</p>'
+        -
+          - 'animate__animated'
 ---
 
 {{< animate unknown "Alone a < b & c" >}}
 
-Before {{< animate unknown "kept text" >}} after.
+Before {{< animate unknown "inline" >}} after.
